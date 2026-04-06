@@ -1,0 +1,5 @@
+#include "dya_controller_split.dtsi"
+
+&default_transform {
+	col-offset = <1>;
+};
