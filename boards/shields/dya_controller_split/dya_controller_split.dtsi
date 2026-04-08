@@ -1,0 +1,103 @@
+
+#include <dt-bindings/zmk/matrix_transform.h>
+#include "dya_controller_split-layouts.dtsi"
+
+
+/ {
+	choosen {
+		zmk,physical-layout = <&default_layout>;
+	};
+	
+	default_transform: default_transform {
+		compatible = "zmk,matrix-transform";
+		columns = <2>;
+		rows = <1>;
+		map = <
+		RC(0, 0) RC(0, 1)
+		>;
+	};
+	
+	// Single switch per controller
+	default_kscan: default_kscan {
+		compatible = "zmk,kscan-gpio-direct";
+		input-gpios
+		= <&xiao_d 10  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+		;
+		wakeup-source;
+	};
+	
+	wired_split {
+		compatible = "zmk,wired-split";
+		device = <&uart0>;
+		half-duplex;
+	};
+};
+
+&gpio0 {
+	// Set D2 as LOW output to make D10 0V on press switch
+	switch-pin {
+		gpio-hog;
+		gpios = <28 GPIO_ACTIVE_HIGH>;
+		output-low;
+	};
+};
+
+&uicr {
+	nfct-pins-as-gpios;
+};
+
+//
+// Battery voltage measurement (D0)
+//
+
+// TODO: cherry-pick https://github.com/cormoran/zmk/commit/70e438bca7ac9b0eb393bab9dcfcdf6739272d5a
+// &vbatt {
+// 	io-channels = <&adc 0>;
+// 	power-gpios;// unset
+// 	output-ohms = <470000>;
+// 	full-ohms = <(1000000 + 470000)>;
+// 	// For Ni-Mh 1U
+// 	mv-to-pct-thresholds = <1100 1150 1200 1220 1240 1260 1280 1300 1320 1350 1400>;
+// };
+
+//
+// Single wire half-duplex UART (D1, P0.03)
+//
+
+&uart0 {
+	compatible = "nordic,nrf-uarte";
+	current-speed = <19200>;
+	status = "okay";
+	pinctrl-0 = <&uart0_rx>;
+	pinctrl-1 = <&uart0_sleep>;
+	pinctrl-2 = <&uart0_tx>;
+	pinctrl-names = "rx", "sleep", "tx";
+	half-duplex;
+};
+
+&pinctrl {
+	uart0_rx: uart0_rx {
+		group1 {
+			psels = <NRF_PSEL(UART_RX, 0, 3)>;
+			bias-pull-up;
+		};
+		group2 {
+			psels = <NRF_PSEL_DISCONNECTED(UART_TX)>;
+		};
+	};
+	uart0_sleep: uart0_sleep {
+		group1 {
+			psels = <NRF_PSEL(UART_RX, 0, 3)>, <NRF_PSEL_DISCONNECTED(UART_TX)>;
+			low-power-enable;
+		};
+	};
+	uart0_tx: uart0_tx {
+		group1 {
+			psels = <NRF_PSEL(UART_TX, 0, 3)>;
+			bias-pull-up;
+		};
+		group2 {
+			psels = <NRF_PSEL_DISCONNECTED(UART_RX)>;
+		};
+	};
+};

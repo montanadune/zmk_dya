@@ -1,0 +1,5 @@
+config SHIELD_DYA_CONTROLLER_SPLIT_LEFT
+   def_bool $(shields_list_contains,dya_controller_split_left)
+
+config SHIELD_DYA_CONTROLLER_SPLIT_RIGHT
+   def_bool $(shields_list_contains,dya_controller_split_right)

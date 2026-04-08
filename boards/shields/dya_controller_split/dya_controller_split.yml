@@ -1,0 +1,11 @@
+file_format: "1"
+id: dya_controller_split
+name: DYA Controller Split
+type: shield
+url: https://github.com/cormoran/dya2-keyboard/tree/main/hardware/dya-v2/mcu-xiao-nrf52840-plus
+requires: [seeed_xiao]
+features:
+  - keys
+siblings:
+  - dya_controller_split_left
+  - dya_controller_split_right

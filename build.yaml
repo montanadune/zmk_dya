@@ -19,7 +19,12 @@
 #
 ---
 include:
-  - board: nice_nano
-    shield: corne_left
-  - board: nice_nano
-    shield: corne_right
+  - artifact: right
+    board: seeeduino_xiao_ble
+    shield: dya_controller_split_right
+    snippets:
+      - studio-rpc-usb-uart
+
+  - artifact: left
+    board: seeeduino_xiao_ble
+    shield: dya_controller_split_left

@@ -1,0 +1,35 @@
+#include <behaviors.dtsi>
+
+/ {
+	keymap {
+		compatible = "zmk,keymap";
+		default_layer {
+			display-name = "Default";
+			bindings = <
+			&studio_unlock &kp N0
+			>;
+		};
+		
+		layer1 {
+			display-name = "L1";
+			bindings = <
+			&studio_unlock &kp N1
+			>;
+		};
+		
+		layer2 {
+			display-name = "L2";
+			bindings = <
+			&studio_unlock &kp N2
+			>;
+		};
+		
+		extra1 {
+			status = "reserved";
+		};
+		
+		extra2 {
+			status = "reserved";
+		};
+	};
+};

@@ -1,0 +1,15 @@
+#include <physical_layouts.dtsi>
+
+/ {
+	default_layout: default_layout {
+		compatible = "zmk,physical-layout";
+		display-name = "Default Layout";
+		transform = <&default_transform>;
+		kscan = <&default_kscan>;
+		
+		keys//
+		= <&key_physical_attrs 200 100    0    0       0     0     0>
+		, <&key_physical_attrs 200 100  200    0       0     0     0>
+		;
+	};
+};
