@@ -1,0 +1,5 @@
+layout: {zmk_keyboard: dya_controller_split}
+layers:
+  Default: ['&studio_unlock', '0']
+  L1: ['&studio_unlock', '1']
+  L2: ['&studio_unlock', '2']
