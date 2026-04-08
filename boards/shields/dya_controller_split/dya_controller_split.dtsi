@@ -6,6 +6,7 @@
 / {
 	choosen {
 		zmk,physical-layout = <&default_layout>;
+		zmk,battery = &non_lipo_battery;
 	};
 	
 	default_transform: default_transform {
@@ -31,6 +32,17 @@
 		device = <&uart0>;
 		half-duplex;
 	};
+	
+	// Battery
+	non_lipo_battery: non_lipo_battery {
+		compatible = "zmk,non-lipo-battery";
+		io-channels = <&adc 0>;// D0
+	};
+	// LED
+	status_led_device: status_led_device {
+		compatible = "zmk,status-led";
+		led = <&led0>;
+	};
 };
 
 &gpio0 {
@@ -46,13 +58,9 @@
 	nfct-pins-as-gpios;
 };
 
-//
-// Battery voltage measurement (D0)
-//
-
 // TODO: cherry-pick https://github.com/cormoran/zmk/commit/70e438bca7ac9b0eb393bab9dcfcdf6739272d5a
 // &vbatt {
-// 	io-channels = <&adc 0>;
+// 	io-channels = <&adc 0>; // D0
 // 	power-gpios;// unset
 // 	output-ohms = <470000>;
 // 	full-ohms = <(1000000 + 470000)>;

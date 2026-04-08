@@ -4,6 +4,8 @@ manifest:
       url-base: https://github.com/cormoran
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: sekigon-gonnoc
+      url-base: https://github.com/sekigon-gonnoc
   projects:
     - name: zmk-west-commands
       remote: cormoran
@@ -39,3 +41,9 @@ manifest:
           - openthread
           - edtt
           - trusted-firmware-m
+    - name: zmk-feature-non-lipo-battery-management
+      remote: sekigon-gonnoc
+      revision: aa5b958ec6497f6057a1dfce5e731396aaf88374
+    - name: zmk-feature-status-led
+      remote: sekigon-gonnoc
+      revision: df1e324082c23c748c9ac377a9204535a470b734
