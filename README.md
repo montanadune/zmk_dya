@@ -16,6 +16,20 @@ The code is working with below cormoran's forks:
 
 If external power is supplied to 2nd XIAO and wired cable between breakout board is disconnected, they **automatically** switches to wireless transport. If the cable is connected again, the transport automatically backs to wired.
 
+### LED Status Indicator
+
+This shield uses RGB LED transport status indicator from [zmk-feature-simple-rgb-status](https://github.com/cormoran/zmk-feature-simple-rgb-status) to show connection status:
+
+| State                          | LED color      |
+| ------------------------------ | -------------- |
+| USB HID connected              | Blue           |
+| BLE connected                  | Green          |
+| BLE advertising / pairing mode | Red (blinking) |
+| Disconnected                   | Red (solid)    |
+
+**Important note about wired connection:**
+When the central and peripheral are connected by wire (USB cable between breakout boards), the BLE connection between them stops. This means the **peripheral's LED will show red (disconnected)**, even though the peripheral is **still working correctly via the wired connection**. This is expected behavior - the LED shows BLE status, not wired transport status. The peripheral is functioning properly as long as the wire is connected.
+
 ### Expected Circuit
 
 ```

@@ -9,6 +9,9 @@ manifest:
       remote: cormoran
       import: true
       revision: v1.0.0
+    - name: zmk-feature-simple-rgb-status
+      remote: cormoran
+      revision: main
     - name: zmk
       remote: cormoran
       import:

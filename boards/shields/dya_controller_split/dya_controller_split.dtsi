@@ -31,6 +31,14 @@
 		device = <&uart0>;
 		half-duplex;
 	};
+
+	simple_rgb_transport_status {
+		compatible = "zmk,simple-rgb-transport-status";
+		red-led   = <&led0>;
+		green-led = <&led1>;
+		blue-led  = <&led2>;
+		status = "okay";
+	};
 };
 
 &gpio0 {

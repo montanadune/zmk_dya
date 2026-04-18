@@ -8,3 +8,8 @@ include:
   - artifact: dya-controller-left
     board: xiao_ble//zmk
     shield: dya_controller_split_left
+
+  - artifact: dya-controller-reset
+    board: xiao_ble//zmk
+    shield: dya_controller_split_right
+    cmake-args: -DCONFIG_ZMK_SETTINGS_RESET_ON_START=y
