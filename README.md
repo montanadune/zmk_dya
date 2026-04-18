@@ -11,10 +11,24 @@ You can also refer note's article: [無線分割キーボードのために設�
 The shield provides the simplest device definition to supports split wired transport with single data line. (half-duplex uart)
 The code is working with below cormoran's forks:
 
-- [cormoran/zephyr#v3.5.0+zmk-fixes+nrf-half-duplex-uart](https://github.com/cormoran/zephyr/tree/v3.5.0%2Bzmk-fixes%2Bnrf-half-duplex-uart)
-- [cormoran/zmk#v0.3-branch+nrf-half-duplex-uart](https://github.com/cormoran/zmk/tree/v0.3-branch%2Bnrf-half-duplex-uart)
+- [cormoran/zephyr#v4.1.0+zmk-fixes+nrf-half-duplex-uart](https://github.com/cormoran/zephyr/tree/v4.1.0%2Bzmk-fixes%2Bnrf-half-duplex-uart)
+- [cormoran/zmk#main+nrf-half-duplex-uart](https://github.com/cormoran/zmk/tree/main%2Bnrf-half-duplex-uart)
 
 If external power is supplied to 2nd XIAO and wired cable between breakout board is disconnected, they **automatically** switches to wireless transport. If the cable is connected again, the transport automatically backs to wired.
+
+### LED Status Indicator
+
+This shield uses RGB LED transport status indicator from [zmk-feature-simple-rgb-status](https://github.com/cormoran/zmk-feature-simple-rgb-status) to show connection status:
+
+| State                          | LED color      |
+| ------------------------------ | -------------- |
+| USB HID connected              | Blue           |
+| BLE connected                  | Green          |
+| BLE advertising / pairing mode | Red (blinking) |
+| Disconnected                   | Red (solid)    |
+
+**Important note about wired connection:**
+When the central and peripheral are connected by wire (USB cable between breakout boards), the BLE connection between them stops. This means the **peripheral's LED will show red (disconnected)**, even though the peripheral is **still working correctly via the wired connection**. This is expected behavior - the LED shows BLE status, not wired transport status. The peripheral is functioning properly as long as the wire is connected.
 
 ### Expected Circuit
 
