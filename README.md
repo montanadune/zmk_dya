@@ -76,3 +76,20 @@ west zmk-build -a left -S zmk-usb-logging --flash
 ## Keymap
 
 ![Your keymap](./keymap-drawer/dya_controller_split.svg)
+
+## IQS9151 trackpad (right controller)
+
+The right controller is configured for the IQS9151 driver used by
+`multi-touch-trackpad-generator`. The sample is configured for an 11 RX x 10 TX panel.
+Update `rx-channel` and `tx-channel` in
+`dya_controller_split_right.overlay` when using another generated panel size.
+
+| Trackpad | DYA Controller |
+| --- | --- |
+| RDY | D5 |
+| GND | D8 (driven low) |
+| SCL | D9 |
+| SDA | D10 |
+
+Because D10 is used by I2C, the original single-switch input on the right
+controller is moved to D4. The left controller keeps the original D10 input.
