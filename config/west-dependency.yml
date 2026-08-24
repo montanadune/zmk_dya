@@ -2,6 +2,8 @@ manifest:
   remotes:
     - name: cormoran
       url-base: https://github.com/cormoran
+    - name: sekigon-gonnoc
+      url-base: https://github.com/sekigon-gonnoc
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
   projects:
@@ -39,3 +41,6 @@ manifest:
           - openthread
           - edtt
           - trusted-firmware-m
+    - name: zmk-driver-iqs9151
+      remote: sekigon-gonnoc
+      revision: trackpad-generator
