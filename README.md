@@ -80,7 +80,7 @@ west zmk-build -a left -S zmk-usb-logging --flash
 ## IQS9151 trackpad (right controller)
 
 The right controller is configured for the IQS9151 driver used by
-`multi-touch-trackpad-generator`. The sample assumes an 11 RX x 8 TX panel.
+`multi-touch-trackpad-generator`. The sample is configured for an 11 RX x 10 TX panel.
 Update `rx-channel` and `tx-channel` in
 `dya_controller_split_right.overlay` when using another generated panel size.
 

@@ -44,7 +44,7 @@
 		/* D5 = P0.05 */
 		irq-gpios = <&gpio0 5 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
 		rx-channel = <11>;
-		tx-channel = <8>;
+		tx-channel = <10>;
 	};
 };
 
