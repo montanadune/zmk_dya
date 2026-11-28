@@ -1,0 +1,9 @@
+if SHIELD_FROGGY_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "froggy Right"
+
+config ZMK_STUDIO
+    default y
+
+endif
